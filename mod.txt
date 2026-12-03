@@ -1,0 +1,22 @@
+{
+	"name" : "Stealth Heist Filter",
+	"description" : "Hand-checked stealth heist lists for the Contract Broker (Tactic tab) and the CrimeNet lobby search (Heist list filter), plus A-Z sorting of the server list by heist.",
+	"author" : "jpmercier",
+	"version" : "1.3",
+	"blt_version" : 2,
+	"color" : "0.4 0.8 1",
+	"hooks" : [
+		{
+			"hook_id" : "lib/managers/menu/contractbrokergui",
+			"script_path" : "lua/contractbrokergui.lua"
+		},
+		{
+			"hook_id" : "lib/managers/menumanager",
+			"script_path" : "lua/menumanager.lua"
+		},
+		{
+			"hook_id" : "lib/network/matchmaking/networkmatchmakingsteam",
+			"script_path" : "lua/matchmaking.lua"
+		}
+	]
+}
