@@ -132,9 +132,11 @@ end
 local search_lobby_original = MM.search_lobby
 
 function MM:search_lobby(friends_only, no_filters, ...)
-	-- Matchmaking Fixes runs quickplay as a filtered search; quickplay keeps its own rules.
+	-- Lobby & Join Fixes (formerly Matchmaking Fixes) runs quickplay as a filtered search;
+	-- quickplay keeps its own rules.
+	local ljf = rawget(_G, "LobbyJoinFixes")
 	local mmf = rawget(_G, "MatchmakingFixes")
-	if mmf and mmf._quickplay_search then
+	if (ljf and ljf._quickplay_search) or (mmf and mmf._quickplay_search) then
 		self._stealth_heist_filter_add_friends = false
 		self._stealth_heist_filter_search = nil
 		return search_lobby_original(self, friends_only, no_filters, ...)
